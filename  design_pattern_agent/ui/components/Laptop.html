@@ -1,0 +1,185 @@
+<div class="laptop-scene">
+  <!-- Orbits -->
+  <div class="orbit orbit-1"></div>
+  <div class="orbit orbit-2"></div>
+  <div class="orbit orbit-3"></div>
+
+  <!-- Laptop -->
+  <div class="laptop-frame">
+    <div class="laptop-notch"></div>
+    <div class="laptop-screen">
+      <div class="screen-topbar">
+        <div class="traffic"><span></span><span></span><span></span></div>
+        <div class="screen-title">agent.py • design-aware</div>
+      </div>
+      <pre class="code-block" id="typed-code"><code><span class="dim"># Analyzing requirement...</span>
+<span class="kw">class</span> <span class="fn">NotificationService</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        self._observers = []
+
+    <span class="kw">def</span> <span class="fn">notify</span>(self, event):
+        <span class="kw">for</span> obs <span class="kw">in</span> self._observers:
+            obs.update(event)</code></pre>
+      <div class="screen-glow"></div>
+    </div>
+    <div class="laptop-keyboard">
+      <div class="keyboard-line"></div>
+      <div class="keyboard-line short"></div>
+    </div>
+    <div class="laptop-base"></div>
+  </div>
+
+  <!-- Floating chips -->
+  <div class="float-chip chip-1">OBSERVER PATTERN</div>
+  <div class="float-chip chip-2">✓ TESTS PASSED</div>
+  <div class="float-chip chip-3">AGENT THINKING...</div>
+</div>
+
+<style>
+.laptop-scene {
+  position: relative;
+  width: 520px;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.orbit {
+  position: absolute;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotateX(70deg);
+}
+.orbit-1 { width: 380px; height: 380px; animation: orbitSpin 20s linear infinite; border-color: rgba(255,255,255,0.08); }
+.orbit-2 { width: 460px; height: 460px; animation: orbitSpin 30s linear infinite reverse; border-style: dashed; }
+.orbit-3 { width: 540px; height: 540px; animation: orbitSpin 40s linear infinite; opacity: 0.3; }
+
+@keyframes orbitSpin {
+  from { transform: translate(-50%, -50%) rotateX(70deg) rotateZ(0deg); }
+  to { transform: translate(-50%, -50%) rotateX(70deg) rotateZ(360deg); }
+}
+
+.laptop-frame {
+  position: relative;
+  z-index: 2;
+  transform: rotateX(8deg);
+  transform-style: preserve-3d;
+}
+
+.laptop-screen {
+  width: 320px;
+  background: #101012;
+  border: 1px solid #232326;
+  border-radius: 12px 12px 4px 4px;
+  overflow: hidden;
+  box-shadow: 
+    0 20px 60px rgba(0,0,0,0.6),
+    0 0 0 1px rgba(255,255,255,0.04) inset,
+    0 1px 0 rgba(255,255,255,0.06) inset;
+  position: relative;
+}
+.laptop-notch {
+  width: 70px;
+  height: 6px;
+  background: #1a1a1e;
+  border-radius: 0 0 6px 6px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 3;
+}
+.screen-topbar {
+  height: 28px;
+  background: #161618;
+  border-bottom: 1px solid #232326;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 10px;
+}
+.traffic { display: flex; gap: 6px; }
+.traffic span { width: 8px; height: 8px; border-radius: 50%; display: block; }
+.traffic span:nth-child(1) { background: #ff5f56; }
+.traffic span:nth-child(2) { background: #ffbd2e; }
+.traffic span:nth-child(3) { background: #27c93f; }
+.screen-title {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  color: #5a5a60;
+  letter-spacing: 0.05em;
+}
+
+.code-block {
+  padding: 16px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: #a1a1aa;
+  margin: 0;
+  white-space: pre-wrap;
+}
+.code-block .kw { color: #f472b6; }
+.code-block .fn { color: #60a5fa; }
+.code-block .dim { color: #52525b; }
+
+.screen-glow {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: radial-gradient(ellipse at bottom, rgba(255,255,255,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.laptop-keyboard {
+  width: 340px;
+  height: 14px;
+  background: linear-gradient(to bottom, #1a1a1e, #141416);
+  border: 1px solid #232326;
+  border-top: none;
+  border-radius: 0 0 2px 2px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 0;
+}
+.keyboard-line { width: 60%; height: 1px; background: rgba(255,255,255,0.06); }
+.keyboard-line.short { width: 40%; }
+.laptop-base {
+  width: 360px;
+  height: 8px;
+  background: #1e1e22;
+  border-radius: 0 0 8px 8px;
+  margin: 0 auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.float-chip {
+  position: absolute;
+  font-family: 'Geist Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  background: #111113;
+  border: 1px solid #232326;
+  padding: 6px 10px;
+  border-radius: 100px;
+  color: #9a9aa0;
+  z-index: 3;
+  animation: float 4s ease-in-out infinite;
+}
+.chip-1 { top: 20px; left: 10px; animation-delay: 0s; }
+.chip-2 { bottom: 40px; right: 10px; animation-delay: 1s; color: #22c55e; border-color: rgba(34,197,94,0.2); }
+.chip-3 { top: 60px; right: 30px; animation-delay: 0.5s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+</style>
